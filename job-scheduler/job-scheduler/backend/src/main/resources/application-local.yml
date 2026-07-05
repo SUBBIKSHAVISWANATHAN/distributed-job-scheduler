@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:job_scheduler;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+scheduler:
+  poll-interval-ms: 1000
+  heartbeat-interval-ms: 5000
+  worker-name: worker-1
+

@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: job-scheduler
+  datasource:
+    url: jdbc:mysql://localhost:3306/job_scheduler?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+  jackson:
+    default-property-inclusion: non_null
+
+jwt:
+  secret: "ThisIsADevOnlySecretKeyForJobSchedulerJWTSigning1234567890"
+  expiration-ms: 86400000 # 24h
+
+scheduler:
+  poll-interval-ms: 3000
+  heartbeat-interval-ms: 10000
+  worker-name: worker-1
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.jobscheduler: INFO
+    org.hibernate.SQL: WARN
